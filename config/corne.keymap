@@ -274,15 +274,15 @@
 
                 default_layer {
 // -----------------------------------------------------------------------------------------
-// |TAB:ESC   | ; : | , < | . > |  P  |  Y  |         | F   |  G   |  C  |  R  |  L  | BKSP |
-// | CTRL     |  A  |  O  |  E  |  U  |  I  |         |  D  |  H   |  T  |  N  |  S  |  DEL |
-// | LSFT:CAP |' "  | q @ | J   | K   |  X  |         |  B  |  M   |  W  |  V  |  Z  | TAB  |
-//                        | GUI | LWR | SPC |         | ENT | RSE  | ALT |
+// | ESC      | ; : | , < | . >   |  P  |  Y  |         |  F   |  G   |  C  |  R  |  L  | BKSP |
+// | TAB      |  A  |  O  |  E    |  U  |  I  |         |  D   |  H   |  T  |  N  |  S  | GUI  |
+// | LSFT:CAP |' "  | q @ | J     | K   |  X  |         |  B   |  M   |  W  |  V  |  Z  | TAB  |
+//                        | LCTRL | LWR | SPC |         | BKSP | RSE  | ALT |
                         bindings = <
-   TD_TAB     TD_SCLN  TD_COMM TD_DOT &kp P &kp Y                   &kp F &kp G  &kp C     &kp R   &kp L    &kp BSPC
-   &kp LCTRL  &kp A    &kp O   &kp E  &kp U &kp I                   &kp D &kp H  &kp T     &kp N   &kp S    &kp DEL
+   &kp ESC  TD_SCLN  TD_COMM TD_DOT &kp P &kp Y                   &kp F &kp G  &kp C     &kp R   &kp L    &kp TAB
+   &kp TAB  &kp A    &kp O   &kp E  &kp U &kp I                   &kp D &kp H  &kp T     &kp N   &kp S    &kp LGUI
   TD_SCLOCK TD_QUOTE TD_ARR  &kp J  &kp K &kp X                   &kp B &kp M  &kp W     &kp V   &kp Z    TD_TAW
-                             TD_GUI  &mo 1 TD_SPC                   TD_SPC &mo 2 &kp RALT
+                             &kp LCTRL  &mo 1 TD_SPC                   &kp BSPC &mo 2 &kp RALT
                         >;
                 };
                 lower_layer {
