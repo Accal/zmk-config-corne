@@ -258,7 +258,7 @@
                 mods=<(MOD_LSFT|MOD_RSFT)>;
         };
     };
-    
+
     conditional_layers {
         compatible = "zmk,conditional-layers";
         tri_layer {
@@ -309,15 +309,15 @@
 
         raise_layer {
             // -----------------------------------------------------------------------------------------
-            // |  ESC |  +  |  [  |  {   |  (  |  &  |       |  =   |  )  |  }   |  ]  |  *  | DEL  |
+            // |  ESC |  +  |  [  |  {   |  (  |  *  |       |  =   |  )  |  }   |  ]  |  *  | DEL  |
             // | CTRL |  ~  |  %  |  `   | / ? | @ ^ |       |      |     |      |     |     |      |
             // | SHFT |  $  |  &  |  #   | - _ | \ | |       |      |     |      |     |     |      |
             //                    | CTRL |     | SPC |       | BSPC |     | SHFT |
                                     bindings = <
-            &trans     &kp PLUS    &kp LBKT     &kp LBRC     &kp LPAR    &kp AMPS        &kp EQUAL   &kp RPAR  &kp RBRC  &kp RBKT  &kp EXCL   &trans    
-            &kp LCTRL  &kp TILDE   &kp PRCNT    &kp GRAVE    TD_SLSH     TD_ATCAT        &trans      &trans    &trans    &trans    &trans     &trans
-            &trans     &kp DLLR    &kp AMPS     &kp HASH     TD_MINUS    TD_BSLS         &trans      &trans    &trans    &trans    &trans     &trans
-                                                &trans       &trans      &trans          &trans      &trans    &trans
+            &trans     &kp PLUS    &kp LBKT     &kp LBRC     &kp LPAR    &kp KP_MULTIPLY        &kp EQUAL   &kp RPAR  &kp RBRC  &kp RBKT  &kp EXCL   &trans    
+            &kp LCTRL  &kp TILDE   &kp PRCNT    &kp GRAVE    TD_SLSH     TD_ATCAT               &trans      &trans    &trans    &trans    &trans     &trans
+            &trans     &kp DLLR    &kp AMPS     &kp HASH     TD_MINUS    TD_BSLS                &trans      &trans    &trans    &trans    &trans     &trans
+                                                &trans       &trans      &trans                 &trans      &trans    &trans
                                     >;
         };
 
