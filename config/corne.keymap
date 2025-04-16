@@ -309,15 +309,15 @@
 
         raise_layer {
             // -----------------------------------------------------------------------------------------
-            // |  ESC |  +  |  [  |  {   |  (  |  *  |       |  =   |  )  |  }   |  ]  |  *  | DEL  |
-            // | CTRL |  ~  |  %  |  `   | / ? | @ ^ |       |      |     |      |     |     |      |
-            // | SHFT |  $  |  &  |  #   | - _ | \ | |       |      |     |      |     |     |      |
+            // |  !   |  @  |  #  |  $   |  %  |  ^  |       |  &   |  *  |  (   |  )  |  - _ | + = |
+            // | CTRL |  ~  |     |  `   |     |     |       |      |     |      | { [ | } ]  | \ | |
+            // | SHFT |     |     |      |     |     |       |      |     |      |     |      |     |
             //                    | CTRL |     | SPC |       | BSPC |     | SHFT |
                                     bindings = <
-            &trans     &kp PLUS    &kp LBKT     &kp LBRC     &kp LPAR    &kp KP_MULTIPLY        &kp EQUAL   &kp RPAR  &kp RBRC  &kp RBKT  &kp EXCL   &trans    
-            &kp LCTRL  &kp TILDE   &kp PRCNT    &kp GRAVE    TD_SLSH     TD_ATCAT               &trans      &trans    &trans    &trans    &trans     &trans
-            &trans     &kp DLLR    &kp AMPS     &kp HASH     TD_MINUS    TD_BSLS                &trans      &trans    &trans    &trans    &trans     &trans
-                                                &trans       &trans      &trans                 &trans      &trans    &trans
+            &kp EXCL    &kp AT     &kp HASH     &kp DLLR     &kp PRCNT   &kp CARET         &kp AMPS    &kp STAR  &kp LBRC  &kp RBRC  TD_MINUS   TD_EQL 
+            &kp LCTRL  &kp TILDE   &kp GRAVE    &trans       &trans      &trans            &trans      &trans    &LPAR     &RPAR     &trans     TD_BSLS 
+            &trans     &trans      &trans       &trans       &trans      &trans            &trans      &trans    &trans    &trans    &trans     &trans
+                                                &trans       &trans      &trans            &trans      &trans    &trans
                                     >;
         };
 
