@@ -314,10 +314,10 @@
             // | SHFT |     |     |      |     |     |       |      |     |      |     |      |     |
             //                    | CTRL |     | SPC |       | BSPC |     | SHFT |
                                     bindings = <
-            &kp EXCL    &kp AT     &kp HASH     &kp DLLR     &kp PRCNT   &kp CARET         &kp AMPS    &kp STAR  &kp LBRC  &kp RBRC  TD_MINUS   TD_EQL 
-            &kp LCTRL  &kp TILDE   &kp GRAVE    &trans       &trans      &trans            &trans      &trans    &LPAR     &RPAR     &trans     TD_BSLS 
-            &trans     &trans      &trans       &trans       &trans      &trans            &trans      &trans    &trans    &trans    &trans     &trans
-                                                &trans       &trans      &trans            &trans      &trans    &trans
+            &kp EXCL    &kp AT      &kp HASH    &kp DLLR     &kp PRCNT   &kp CARET      &kp AMPS    &kp STAR    &kp LBRC    &kp RBRC    TD_MINUS    TD_EQL 
+            &kp LCTRL   &kp TILDE   &kp GRAVE   &trans       &trans      &trans         &trans      &trans      &LPAR       &RPAR       &trans      TD_BSLS 
+            &trans      &trans      &trans      &trans       &trans      &trans         &trans      &trans      &trans      &trans      &trans      &trans
+                                                &trans       &trans      &trans         &trans      &trans      &trans
                                     >;
         };
 
