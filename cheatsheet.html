@@ -1,472 +1,76 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<title>Corne Keymap Cheat Sheet</title>
-<style>
-  * { box-sizing: border-box; margin: 0; padding: 0; }
-
-  body {
-    font-family: 'Courier New', monospace;
-    font-size: 10px;
-    background: #fff;
-    color: #111;
-    padding: 10px 14px;
-    width: 297mm;
-  }
-
-  h1 {
-    font-size: 13px;
-    text-align: center;
-    letter-spacing: 2px;
-    text-transform: uppercase;
-    margin-bottom: 1px;
-  }
-
-  .subtitle {
-    text-align: center;
-    font-size: 8.5px;
-    color: #666;
-    margin-bottom: 8px;
-  }
-
-  .layers-stack {
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-  }
-
-  .layer-section {
-    display: flex;
-    align-items: flex-start;
-    gap: 10px;
-  }
-
-  .layer-title-vert {
-    writing-mode: vertical-rl;
-    text-orientation: mixed;
-    transform: rotate(180deg);
-    font-size: 9px;
-    font-weight: bold;
-    text-transform: uppercase;
-    letter-spacing: 1px;
-    background: #111;
-    color: #fff;
-    padding: 6px 2px;
-    white-space: nowrap;
-    flex-shrink: 0;
-    align-self: stretch;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-  }
-
-  .layer-title-vert span {
-    font-weight: normal;
-    font-size: 7.5px;
-    opacity: 0.8;
-  }
-
-  .keyboard {
-    display: flex;
-    flex-direction: column;
-    gap: 2px;
-  }
-
-  .row {
-    display: flex;
-    gap: 2px;
-    align-items: center;
-  }
-
-  .gap { width: 14px; flex-shrink: 0; }
-
-  .key {
-    width: 46px;
-    height: 36px;
-    border: 1px solid #bbb;
-    border-radius: 3px;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    font-size: 8.5px;
-    text-align: center;
-    padding: 1px;
-    line-height: 1.2;
-    background: #f9f9f9;
-    flex-shrink: 0;
-  }
-
-  .key.thumb {
-    width: 46px;
-    height: 30px;
-    background: #eef;
-    border-color: #99b;
-  }
-
-  .key.empty {
-    background: transparent;
-    border: 1px dashed #ddd;
-    color: #ccc;
-  }
-
-  .key.special {
-    background: #ffe;
-    border-color: #cc9;
-  }
-
-  .key.layer-key {
-    background: #e8f4e8;
-    border-color: #7a9;
-    font-weight: bold;
-  }
-
-  .key.bt-key {
-    background: #e8eef8;
-    border-color: #79a;
-  }
-
-  .key .top {
-    font-size: 6.5px;
-    color: #777;
-  }
-
-  .key .main {
-    font-size: 9px;
-    font-weight: bold;
-  }
-
-  .thumb-indent {
-    padding-left: 96px;
-  }
-
-  .legend-section {
-    margin-top: 8px;
-    border-top: 1px solid #ccc;
-    padding-top: 6px;
-    display: grid;
-    grid-template-columns: 1fr 1fr 1fr;
-    gap: 8px;
-  }
-
-  .legend-title {
-    font-weight: bold;
-    font-size: 8.5px;
-    text-transform: uppercase;
-    letter-spacing: 1px;
-    margin-bottom: 2px;
-    border-bottom: 1px solid #eee;
-    padding-bottom: 1px;
-  }
-
-  .legend-table {
-    width: 100%;
-    border-collapse: collapse;
-    font-size: 8.5px;
-  }
-
-  .legend-table td {
-    padding: 1px 3px;
-    border-bottom: 1px solid #f0f0f0;
-    vertical-align: top;
-  }
-
-  .legend-table td:first-child {
-    font-weight: bold;
-    white-space: nowrap;
-    color: #333;
-    width: 85px;
-  }
-
-  @media print {
-    body { padding: 6px 10px; }
-    @page { margin: 7mm; size: A4 landscape; }
-  }
-</style>
-</head>
-<body>
-
-<h1>Corne Keymap</h1>
-<div class="subtitle">nice!nano v2 · ZMK · 4 Layers</div>
-
-<div class="layers-stack">
-
-  <!-- LAYER 0 -->
-  <div class="layer-section">
-    <div class="layer-title-vert">0 · Default</div>
-    <div class="keyboard">
-      <div class="row">
-        <div class="key special"><div class="main">TAB</div></div>
-        <div class="key"><div class="main">Q</div></div>
-        <div class="key"><div class="main">W</div></div>
-        <div class="key"><div class="main">E</div></div>
-        <div class="key"><div class="main">R</div></div>
-        <div class="key"><div class="main">T</div></div>
-        <div class="gap"></div>
-        <div class="key"><div class="main">Y</div></div>
-        <div class="key"><div class="main">U</div></div>
-        <div class="key"><div class="main">I</div></div>
-        <div class="key"><div class="main">O</div></div>
-        <div class="key"><div class="main">P</div></div>
-        <div class="key special"><div class="main">DEL</div></div>
-      </div>
-      <div class="row">
-        <div class="key special"><div class="top">sticky</div><div class="main">ALT</div></div>
-        <div class="key"><div class="main">A</div></div>
-        <div class="key"><div class="main">S</div></div>
-        <div class="key"><div class="main">D</div></div>
-        <div class="key"><div class="main">F</div></div>
-        <div class="key"><div class="main">G</div></div>
-        <div class="gap"></div>
-        <div class="key"><div class="main">H</div></div>
-        <div class="key"><div class="top">J+K=ESC</div><div class="main">J</div></div>
-        <div class="key"><div class="top">J+K=ESC</div><div class="main">K</div></div>
-        <div class="key"><div class="main">L</div></div>
-        <div class="key"><div class="main">'</div></div>
-        <div class="key special"><div class="top">sticky</div><div class="main">ALT</div></div>
-      </div>
-      <div class="row">
-        <div class="key special"><div class="top">3x=CAPS</div><div class="main">SHFT</div></div>
-        <div class="key"><div class="main">Z</div></div>
-        <div class="key"><div class="main">X</div></div>
-        <div class="key"><div class="main">C</div></div>
-        <div class="key"><div class="main">V</div></div>
-        <div class="key"><div class="main">B</div></div>
-        <div class="gap"></div>
-        <div class="key"><div class="main">N</div></div>
-        <div class="key"><div class="main">M</div></div>
-        <div class="key"><div class="main">,</div></div>
-        <div class="key"><div class="main">.</div></div>
-        <div class="key"><div class="main">/</div></div>
-        <div class="key layer-key"><div class="top">sticky</div><div class="main">→FN</div></div>
-      </div>
-      <div class="row thumb-indent">
-        <div class="key thumb special"><div class="top">sticky</div><div class="main">CTRL</div></div>
-        <div class="key thumb layer-key"><div class="top">h=GUI</div><div class="main">ENT</div></div>
-        <div class="key thumb layer-key"><div class="top">h=LWR</div><div class="main">TAB</div></div>
-        <div class="gap"></div>
-        <div class="key thumb layer-key"><div class="top">h=RSE</div><div class="main">BSPC</div></div>
-        <div class="key thumb"><div class="main">SPC</div></div>
-        <div class="key thumb special"><div class="top">sticky</div><div class="main">SHFT</div></div>
-      </div>
-    </div>
-  </div>
-
-  <!-- LAYER 1 -->
-  <div class="layer-section">
-    <div class="layer-title-vert">1 · Lower <span>(hold TAB)</span></div>
-    <div class="keyboard">
-      <div class="row">
-        <div class="key empty"><div class="main">—</div></div>
-        <div class="key"><div class="main">!</div></div>
-        <div class="key"><div class="main">@</div></div>
-        <div class="key"><div class="main">#</div></div>
-        <div class="key"><div class="main">$</div></div>
-        <div class="key"><div class="main">%</div></div>
-        <div class="gap"></div>
-        <div class="key"><div class="main">^</div></div>
-        <div class="key"><div class="main">&amp;</div></div>
-        <div class="key"><div class="main">*</div></div>
-        <div class="key"><div class="main">(</div></div>
-        <div class="key"><div class="main">)</div></div>
-        <div class="key special"><div class="main">BSPC</div></div>
-      </div>
-      <div class="row">
-        <div class="key empty"><div class="main">—</div></div>
-        <div class="key"><div class="main">1</div></div>
-        <div class="key"><div class="main">2</div></div>
-        <div class="key"><div class="main">3</div></div>
-        <div class="key"><div class="main">4</div></div>
-        <div class="key"><div class="main">5</div></div>
-        <div class="gap"></div>
-        <div class="key"><div class="main">6</div></div>
-        <div class="key"><div class="main">7</div></div>
-        <div class="key"><div class="main">8</div></div>
-        <div class="key"><div class="main">9</div></div>
-        <div class="key"><div class="main">0</div></div>
-        <div class="key empty"><div class="main">—</div></div>
-      </div>
-      <div class="row">
-        <div class="key empty"><div class="main">—</div></div>
-        <div class="key empty"><div class="main">—</div></div>
-        <div class="key"><div class="main">~</div></div>
-        <div class="key"><div class="main">`</div></div>
-        <div class="key"><div class="main">[</div></div>
-        <div class="key"><div class="main">{</div></div>
-        <div class="gap"></div>
-        <div class="key"><div class="main">}</div></div>
-        <div class="key"><div class="main">]</div></div>
-        <div class="key empty"><div class="main">—</div></div>
-        <div class="key empty"><div class="main">—</div></div>
-        <div class="key special"><div class="main">WIN</div></div>
-        <div class="key empty"><div class="main">—</div></div>
-      </div>
-      <div class="row thumb-indent">
-        <div class="key thumb empty"><div class="main">—</div></div>
-        <div class="key thumb empty"><div class="main">—</div></div>
-        <div class="key thumb layer-key"><div class="main">[HELD]</div></div>
-        <div class="gap"></div>
-        <div class="key thumb special"><div class="main">BSPC</div></div>
-        <div class="key thumb empty"><div class="main">—</div></div>
-        <div class="key thumb"><div class="main">:</div></div>
-      </div>
-    </div>
-  </div>
-
-  <!-- LAYER 2 -->
-  <div class="layer-section">
-    <div class="layer-title-vert">2 · Raise <span>(hold BSPC)</span></div>
-    <div class="keyboard">
-      <div class="row">
-        <div class="key empty"><div class="main">—</div></div>
-        <div class="key special"><div class="main">DEL</div></div>
-        <div class="key empty"><div class="main">—</div></div>
-        <div class="key"><div class="main">_</div></div>
-        <div class="key"><div class="main">+</div></div>
-        <div class="key special"><div class="main">PGUP</div></div>
-        <div class="gap"></div>
-        <div class="key empty"><div class="main">—</div></div>
-        <div class="key empty"><div class="main">—</div></div>
-        <div class="key empty"><div class="main">—</div></div>
-        <div class="key"><div class="main">\</div></div>
-        <div class="key"><div class="main">|</div></div>
-        <div class="key empty"><div class="main">—</div></div>
-      </div>
-      <div class="row">
-        <div class="key empty"><div class="main">—</div></div>
-        <div class="key special"><div class="main">HOME</div></div>
-        <div class="key special"><div class="main">END</div></div>
-        <div class="key"><div class="main">-</div></div>
-        <div class="key"><div class="main">=</div></div>
-        <div class="key special"><div class="main">PGDN</div></div>
-        <div class="gap"></div>
-        <div class="key special"><div class="main">←</div></div>
-        <div class="key special"><div class="main">↓</div></div>
-        <div class="key special"><div class="main">↑</div></div>
-        <div class="key special"><div class="main">→</div></div>
-        <div class="key special"><div class="main">MENU</div></div>
-        <div class="key empty"><div class="main">—</div></div>
-      </div>
-      <div class="row">
-        <div class="key empty"><div class="main">—</div></div>
-        <div class="key"><div class="main">&lt;</div></div>
-        <div class="key"><div class="main">&gt;</div></div>
-        <div class="key special"><div class="main">COPY</div></div>
-        <div class="key special"><div class="main">PASTE</div></div>
-        <div class="key"><div class="main">;</div></div>
-        <div class="gap"></div>
-        <div class="key special"><div class="main">⏯</div></div>
-        <div class="key special"><div class="main">⏮</div></div>
-        <div class="key special"><div class="main">⏭</div></div>
-        <div class="key special"><div class="main">VOL-</div></div>
-        <div class="key special"><div class="main">VOL+</div></div>
-        <div class="key empty"><div class="main">—</div></div>
-      </div>
-      <div class="row thumb-indent">
-        <div class="key thumb special"><div class="main">ESC</div></div>
-        <div class="key thumb empty"><div class="main">—</div></div>
-        <div class="key thumb special"><div class="main">TAB</div></div>
-        <div class="gap"></div>
-        <div class="key thumb layer-key"><div class="main">[HELD]</div></div>
-        <div class="key thumb special"><div class="top">⌫word</div><div class="main">SPC</div></div>
-        <div class="key thumb empty"><div class="main">—</div></div>
-      </div>
-    </div>
-  </div>
-
-  <!-- LAYER 3 -->
-  <div class="layer-section">
-    <div class="layer-title-vert">3 · Function <span>(sticky →FN)</span></div>
-    <div class="keyboard">
-      <div class="row">
-        <div class="key empty"><div class="main">—</div></div>
-        <div class="key special"><div class="main">F1</div></div>
-        <div class="key special"><div class="main">F2</div></div>
-        <div class="key special"><div class="main">F3</div></div>
-        <div class="key special"><div class="main">F4</div></div>
-        <div class="key special"><div class="main">F5</div></div>
-        <div class="gap"></div>
-        <div class="key special"><div class="main">F6</div></div>
-        <div class="key special"><div class="main">F7</div></div>
-        <div class="key special"><div class="main">F8</div></div>
-        <div class="key special"><div class="main">F9</div></div>
-        <div class="key special"><div class="main">F10</div></div>
-        <div class="key empty"><div class="main">—</div></div>
-      </div>
-      <div class="row">
-        <div class="key empty"><div class="main">—</div></div>
-        <div class="key special"><div class="main">F11</div></div>
-        <div class="key special"><div class="main">F12</div></div>
-        <div class="key empty"><div class="main">—</div></div>
-        <div class="key empty"><div class="main">—</div></div>
-        <div class="key empty"><div class="main">—</div></div>
-        <div class="gap"></div>
-        <div class="key bt-key"><div class="main">BT 0</div></div>
-        <div class="key bt-key"><div class="main">BT 1</div></div>
-        <div class="key bt-key"><div class="main">BT 2</div></div>
-        <div class="key empty"><div class="main">—</div></div>
-        <div class="key bt-key"><div class="main">BTCLR</div></div>
-        <div class="key empty"><div class="main">—</div></div>
-      </div>
-      <div class="row">
-        <div class="key empty"><div class="main">—</div></div>
-        <div class="key special"><div class="main">CAPS</div></div>
-        <div class="key empty"><div class="main">—</div></div>
-        <div class="key empty"><div class="main">—</div></div>
-        <div class="key empty"><div class="main">—</div></div>
-        <div class="key empty"><div class="main">—</div></div>
-        <div class="gap"></div>
-        <div class="key empty"><div class="main">—</div></div>
-        <div class="key empty"><div class="main">—</div></div>
-        <div class="key bt-key"><div class="main" style="font-size:7px;">BTDISC2</div></div>
-        <div class="key empty"><div class="main">—</div></div>
-        <div class="key empty"><div class="main">—</div></div>
-        <div class="key special"><div class="main">PRTSC</div></div>
-      </div>
-      <div class="row thumb-indent">
-        <div class="key thumb empty"><div class="main">—</div></div>
-        <div class="key thumb empty"><div class="main">—</div></div>
-        <div class="key thumb special"><div class="main">TAB</div></div>
-        <div class="gap"></div>
-        <div class="key thumb special"><div class="main">BSPC</div></div>
-        <div class="key thumb empty"><div class="main">—</div></div>
-        <div class="key thumb empty"><div class="main">—</div></div>
-      </div>
-    </div>
-  </div>
-
-</div><!-- end layers-stack -->
-
-<div class="legend-section">
-  <div>
-    <div class="legend-title">Layer Access</div>
-    <table class="legend-table">
-      <tr><td>Lower (1)</td><td>Hold thumb TAB</td></tr>
-      <tr><td>Raise (2)</td><td>Hold thumb BSPC</td></tr>
-      <tr><td>Function (3)</td><td>Tap sticky →FN key, or hold Lower + Raise together</td></tr>
-    </table>
-  </div>
-  <div>
-    <div class="legend-title">Key Behaviours</div>
-    <table class="legend-table">
-      <tr><td>sticky</td><td>Apply mod to next keypress only, then release</td></tr>
-      <tr><td>h=GUI ENT</td><td>Tap=Enter · Hold=Win/Cmd</td></tr>
-      <tr><td>h=LWR TAB</td><td>Tap=Tab · Hold=Layer 1 (Lower)</td></tr>
-      <tr><td>h=RSE BSPC</td><td>Tap=Backspace · Hold=Layer 2 (Raise)</td></tr>
-      <tr><td>3x=CAPS SHFT</td><td>Tap 3× for Caps Lock, tap 1× for sticky Shift</td></tr>
-      <tr><td>J + K</td><td>Chord (both within 50ms) → Escape</td></tr>
-    </table>
-  </div>
-  <div>
-    <div class="legend-title">Bluetooth</div>
-    <table class="legend-table">
-      <tr><td>BT 0 / 1 / 2</td><td>Switch to BT profile 0, 1, or 2</td></tr>
-      <tr><td>BT CLR</td><td>Clear pairing on current profile</td></tr>
-      <tr><td>BT DISC 2</td><td>Disconnect profile 2</td></tr>
-    </table>
-  </div>
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
+<title>Corne cheat sheet</title><style>
+@page { size: A4 landscape; margin: 9mm; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font: 11px system-ui, sans-serif; color: #111; }
+h1 { font-size: 17px; margin-bottom: 6px; }
+.grid { display: grid; grid-template-columns: 1fr 1fr; gap: 22px 16px; }
+.layer h2 { font-size: 13px; margin-bottom: 4px; }
+.layer h2 span { font-weight: normal; font-size: 10px; color: #555; }
+.board { display: flex; flex-direction: column; gap: 3px; }
+.row { display: flex; justify-content: center; gap: 18px; }
+.half { display: flex; gap: 3px; }
+.thumbs .half:first-child { margin-left: 126px; } .thumbs .half:last-child { margin-right: 126px; }
+.key { width: 39px; height: 50px; border: 1px solid #333; border-radius: 5px; display: flex;
+       flex-direction: column; align-items: center; justify-content: center; font-weight: 600;
+       font-size: 13px; text-align: center; line-height: 1.05; }
+.key small { font-size: 7px; font-weight: normal; }
+.key big { font-size: 20px; }
+.trans { border-color: #ccc; }
+.mod { background: #e3ecf7; }
+.edit { background: #eef6e6; }
+.layer .key.layer { background: #ffe8b3; }
+.held { background: #ffcf66; font-size: 9px; }
+.space { background: #b9e4c9; }
+.bksp { background: #f6c1c1; }
+.sys { background: #e6e0f3; font-size: 9px; }
+.legend { margin-top: 8px; font-size: 10px; color: #333; }
+.legend b { padding: 0 5px; border-radius: 3px; border: 1px solid #333; }
+.page2 { page-break-before: always; }
+.cols { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+h3 { font-size: 13px; margin: 10px 0 4px; }
+ul { padding-left: 16px; } li { margin-bottom: 4px; line-height: 1.35; }
+</style></head><body>
+<h1>Corne &mdash; general layout</h1>
+<div class="grid"><section class="layer"><h2>Base <span>Always on. Combo: J+K = Esc</span></h2><div class="board"><div class="row"><div class="half"><div class="key ">Tab</div><div class="key ">Q</div><div class="key ">W</div><div class="key ">E</div><div class="key ">R</div><div class="key ">T</div></div><div class="half"><div class="key ">Y</div><div class="key ">U</div><div class="key ">I</div><div class="key ">O</div><div class="key ">P</div><div class="key mod">Alt</div></div></div><div class="row"><div class="half"><div class="key mod">Ctrl</div><div class="key ">A</div><div class="key ">S</div><div class="key ">D</div><div class="key ">F</div><div class="key ">G</div></div><div class="half"><div class="key ">H</div><div class="key ">J</div><div class="key ">K</div><div class="key ">L</div><div class="key ">;</div><div class="key ">'</div></div></div><div class="row"><div class="half"><div class="key mod">Shift<small>1-shot</small></div><div class="key ">Z</div><div class="key ">X</div><div class="key ">C</div><div class="key ">V</div><div class="key ">B</div></div><div class="half"><div class="key ">N</div><div class="key ">M</div><div class="key ">,</div><div class="key ">.</div><div class="key ">/</div><div class="key mod">Shift<small>1-shot</small></div></div></div><div class="row thumbs"><div class="half"><div class="key mod">Super</div><div class="key layer">Nav<small>hold</small></div><div class="key space">Space</div></div><div class="half"><div class="key bksp">Bksp</div><div class="key layer">Sym<small>hold</small></div><div class="key ">Enter</div></div></div></div></section><section class="layer"><h2>Nav <span>Hold left middle thumb. Left home row = held mods</span></h2><div class="board"><div class="row"><div class="half"><div class="key trans"></div><div class="key trans"></div><div class="key trans"></div><div class="key trans"></div><div class="key trans"></div><div class="key trans"></div></div><div class="half"><div class="key ">Home</div><div class="key ">PgDn</div><div class="key ">PgUp</div><div class="key ">End</div><div class="key ">Del</div><div class="key trans"></div></div></div><div class="row"><div class="half"><div class="key trans"></div><div class="key mod">Super</div><div class="key mod">Alt</div><div class="key mod">Shift</div><div class="key mod">Ctrl</div><div class="key trans"></div></div><div class="half"><div class="key "><big>←</big></div><div class="key "><big>↓</big></div><div class="key "><big>↑</big></div><div class="key "><big>→</big></div><div class="key trans"></div><div class="key trans"></div></div></div><div class="row"><div class="half"><div class="key trans"></div><div class="key edit">^Z</div><div class="key edit">^X</div><div class="key edit">^C</div><div class="key edit">^V</div><div class="key edit">^Y</div></div><div class="half"><div class="key trans"></div><div class="key trans"></div><div class="key trans"></div><div class="key trans"></div><div class="key trans"></div><div class="key trans"></div></div></div><div class="row thumbs"><div class="half"><div class="key trans"></div><div class="key held">held</div><div class="key trans"></div></div><div class="half"><div class="key trans"></div><div class="key trans"></div><div class="key trans"></div></div></div></div></section><section class="layer"><h2>Sym <span>Hold right middle thumb. Shift still works (Shift + - = _)</span></h2><div class="board"><div class="row"><div class="half"><div class="key trans"></div><div class="key ">1</div><div class="key ">2</div><div class="key ">3</div><div class="key ">4</div><div class="key ">5</div></div><div class="half"><div class="key ">6</div><div class="key ">7</div><div class="key ">8</div><div class="key ">9</div><div class="key ">0</div><div class="key trans"></div></div></div><div class="row"><div class="half"><div class="key trans"></div><div class="key ">!</div><div class="key ">@</div><div class="key ">#</div><div class="key ">$</div><div class="key ">%</div></div><div class="half"><div class="key ">^</div><div class="key ">&amp;</div><div class="key ">*</div><div class="key ">(</div><div class="key ">)</div><div class="key trans"></div></div></div><div class="row"><div class="half"><div class="key trans"></div><div class="key ">`</div><div class="key ">~</div><div class="key ">|</div><div class="key ">[</div><div class="key ">{</div></div><div class="half"><div class="key ">}</div><div class="key ">]</div><div class="key ">-</div><div class="key ">=</div><div class="key ">\</div><div class="key trans"></div></div></div><div class="row thumbs"><div class="half"><div class="key trans"></div><div class="key trans"></div><div class="key trans"></div></div><div class="half"><div class="key trans"></div><div class="key held">held</div><div class="key trans"></div></div></div></div></section><section class="layer"><h2>Fn <span>Hold BOTH middle thumbs</span></h2><div class="board"><div class="row"><div class="half"><div class="key sys">Boot</div><div class="key ">F1</div><div class="key ">F2</div><div class="key ">F3</div><div class="key ">F4</div><div class="key ">F5</div></div><div class="half"><div class="key ">F6</div><div class="key ">F7</div><div class="key ">F8</div><div class="key ">F9</div><div class="key ">F10</div><div class="key sys">Boot</div></div></div><div class="row"><div class="half"><div class="key ">Caps</div><div class="key ">F11</div><div class="key ">F12</div><div class="key ">PrtSc</div><div class="key trans"></div><div class="key trans"></div></div><div class="half"><div class="key sys">BT 0</div><div class="key sys">BT 1</div><div class="key sys">BT 2</div><div class="key sys">BT 3</div><div class="key sys">BT 4</div><div class="key trans"></div></div></div><div class="row"><div class="half"><div class="key trans"></div><div class="key ">⏮</div><div class="key ">⏯</div><div class="key ">⏭</div><div class="key ">Vol−</div><div class="key ">Vol+</div></div><div class="half"><div class="key ">Mute</div><div class="key sys">USB</div><div class="key sys">BLE</div><div class="key trans"></div><div class="key sys">BT clr</div><div class="key trans"></div></div></div><div class="row thumbs"><div class="half"><div class="key trans"></div><div class="key held">held</div><div class="key trans"></div></div><div class="half"><div class="key trans"></div><div class="key held">held</div><div class="key trans"></div></div></div></div></section></div>
+<p class="legend"><b style="background:#b9e4c9">Space</b> <b style="background:#f6c1c1">Bksp</b>
+<b style="background:#ffe8b3">layer key</b> <b style="background:#e3ecf7">modifier</b>
+<b style="background:#eef6e6">^X = Ctrl+X</b> <b style="background:#e6e0f3">system</b> &nbsp; Blank = same as Base.</p>
+<div class="page2">
+<h1>Learning plan</h1>
+<div class="cols">
+<div>
+<h3>Week 1 &mdash; letters and thumbs only</h3>
+<ul>
+<li>Practice only the Base layer: 15&ndash;20 min a day on <b>keybr.com</b> or <b>monkeytype.com</b>. Accuracy before speed.</li>
+<li>Thumb discipline: <b>Space = left thumb stretched in</b>, <b>Backspace = right thumb stretched in</b>. Never reach for a pinky Backspace.</li>
+<li>Ctrl sits where Caps Lock was. Shift is one-shot: tap it, then the next letter is capital (or hold it as usual).</li>
+<li>Keep your old keyboard nearby for urgent work. Switch fully once you are around 60% of your old speed.</li>
+</ul>
+<h3>Week 2 &mdash; Nav layer</h3>
+<ul>
+<li>Hold left middle thumb: <b>H J K L = ← ↓ ↑ →</b> (vim order), Y U I O = Home PgDn PgUp End, P = Del.</li>
+<li>Selection: keep holding Nav, add <b>Shift (D)</b> or <b>Ctrl (F)</b> with the left hand, arrow with the right. Ctrl+Shift+→ = select word.</li>
+<li>Bottom row under Nav: undo, cut, copy, paste, redo.</li>
+</ul>
 </div>
-
-</body>
-</html>
+<div>
+<h3>Week 3 &mdash; Sym layer</h3>
+<ul>
+<li>Hold right middle thumb: top row is the number row 1&ndash;0, middle row is exactly the shifted numbers <b>! @ # $ % ^ &amp; * ( )</b> &mdash; same fingers as on a normal keyboard.</li>
+<li>Bottom row: brackets mirror around the centre: <b>[ {</b> left, <b>} ]</b> right. Then <b>- = \</b>; add Shift for <b>_ + |</b>.</li>
+<li>Drill with code or prose with numbers (monkeytype &rarr; punctuation + numbers).</li>
+</ul>
+<h3>Fn layer (rare)</h3>
+<ul>
+<li>Hold <b>both</b> middle thumbs. F-keys on top, Bluetooth profiles on the right home row, media on the left bottom row, USB/BLE output switch.</li>
+<li><b>Boot</b> (outer top corners) puts that half into flashing mode.</li>
+</ul>
+<h3>Stage 2 (optional, after ~1 month)</h3>
+<ul>
+<li>Home-row mods: A S D F / J K L ; act as Super Alt Shift Ctrl when held. Frees the outer columns, but needs timing tuning &mdash; only once Base feels automatic.</li>
+</ul>
+</div>
+</div>
+</div>
+</body></html>

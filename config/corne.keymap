@@ -1,71 +1,80 @@
 /*
- * Copyright 2024 Michał Minarowski (@n3oney)
- *
- * Originally created for QMK by Mark Stosberg (@markstos)
- *
- * SPDX-License-Identifier: GPL-2.0-or-later
+ * General-purpose Corne layout: QWERTY, regular-keyboard outer columns,
+ * Space / Backspace on the stretched (innermost) thumb keys.
+ * Layers: 0 Base, 1 Nav (hold left middle thumb), 2 Num/Sym (hold right
+ * middle thumb), 3 Fn/System (hold both).
  */
 
 #include <behaviors.dtsi>
 #include <dt-bindings/zmk/bt.h>
 #include <dt-bindings/zmk/keys.h>
+#include <dt-bindings/zmk/outputs.h>
+
+#define BASE 0
+#define NAV  1
+#define SYM  2
+#define FN   3
 
 / {
+    conditional_layers {
+        compatible = "zmk,conditional-layers";
+        tri_layer {
+            if-layers = <NAV SYM>;
+            then-layer = <FN>;
+        };
+    };
+
     combos {
         compatible = "zmk,combos";
 
         combo_esc {
             timeout-ms = <50>;
             key-positions = <19 20>;  // J + K
+            layers = <BASE>;
             bindings = <&kp ESC>;
-        };
-    };
-
-    behaviors {
-        td_shift: tap_dance_shift {
-            compatible = "zmk,behavior-tap-dance";
-            #binding-cells = <0>;
-            tapping-term-ms = <200>;
-            bindings = <&sk LSHFT>, <&sk LSHFT>, <&kp CAPS>;
         };
     };
 
     keymap {
         compatible = "zmk,keymap";
 
-        default_layer {
+        base_layer {
+            display-name = "Base";
             bindings = <
-&kp TAB    &kp Q  &kp W  &kp E      &kp R               &kp T        &kp Y            &kp U      &kp I            &kp O    &kp P             &kp DELETE
-&sk LALT   &kp A  &kp S  &kp D      &kp F               &kp G        &kp H            &kp J      &kp K            &kp L    &kp SINGLE_QUOTE  &sk RIGHT_ALT
-&td_shift  &kp Z  &kp X  &kp C      &kp V               &kp B        &kp N            &kp M      &kp COMMA        &kp DOT  &kp FSLH          &sl 3
-                         &sk LCTRL  &mt LEFT_GUI ENTER  &lt 1 TAB    &lt 2 BACKSPACE  &kp SPACE  &sk RIGHT_SHIFT
+&kp TAB     &kp Q  &kp W  &kp E  &kp R  &kp T        &kp Y  &kp U  &kp I      &kp O    &kp P     &kp LALT
+&kp LCTRL   &kp A  &kp S  &kp D  &kp F  &kp G        &kp H  &kp J  &kp K      &kp L    &kp SEMI  &kp SQT
+&sk LSHFT   &kp Z  &kp X  &kp C  &kp V  &kp B        &kp N  &kp M  &kp COMMA  &kp DOT  &kp FSLH  &sk RSHFT
+                   &kp LGUI  &mo NAV  &kp SPACE      &kp BSPC  &mo SYM  &kp RET
             >;
         };
 
-        lower_layer {
+        nav_layer {
+            display-name = "Nav";
             bindings = <
-&trans  &kp EXCLAMATION  &kp AT_SIGN   &kp POUND     &kp DOLLAR        &kp PERCENT       &kp CARET        &kp AMPERSAND      &kp ASTERISK  &kp LEFT_PARENTHESIS  &kp RIGHT_PARENTHESIS  &kp BSPC
-&trans  &kp NUMBER_1     &kp NUMBER_2  &kp NUMBER_3  &kp NUMBER_4      &kp NUMBER_5      &kp NUMBER_6     &kp NUMBER_7       &kp NUMBER_8  &kp NUMBER_9          &kp NUMBER_0           &trans
-&trans  &trans           &kp TILDE     &kp GRAVE     &kp LEFT_BRACKET  &kp LEFT_BRACE    &kp RIGHT_BRACE  &kp RIGHT_BRACKET  &trans        &trans                &kp LEFT_WIN           &trans
-                                       &trans        &trans            &trans            &kp BACKSPACE    &trans             &kp COLON
+&trans  &trans    &trans    &trans     &trans     &trans        &kp HOME  &kp PG_DN  &kp PG_UP  &kp END    &kp DEL  &trans
+&trans  &kp LGUI  &kp LALT  &kp LSHFT  &kp LCTRL  &trans        &kp LEFT  &kp DOWN   &kp UP     &kp RIGHT  &trans   &trans
+&trans  &kp LC(Z) &kp LC(X) &kp LC(C)  &kp LC(V)  &kp LC(Y)     &trans    &trans     &trans     &trans     &trans   &trans
+                            &trans     &trans     &trans        &trans    &trans     &trans
             >;
         };
 
-        raise_layer {
+        sym_layer {
+            display-name = "Sym";
             bindings = <
-&trans  &kp DELETE     &trans            &kp UNDERSCORE  &kp PLUS     &kp PAGE_UP      &trans            &trans          &trans        &kp BACKSLASH      &kp PIPE         &trans
-&trans  &kp HOME       &kp END           &kp MINUS       &kp EQUAL    &kp PAGE_DOWN    &kp LEFT          &kp DOWN        &kp UP_ARROW  &kp RIGHT          &kp K_MENU       &trans
-&trans  &kp LESS_THAN  &kp GREATER_THAN  &kp K_COPY      &kp K_PASTE  &kp SEMICOLON    &kp C_PLAY_PAUSE  &kp C_PREVIOUS  &kp C_NEXT    &kp C_VOLUME_DOWN  &kp C_VOLUME_UP  &trans
-                                         &kp ESCAPE      &trans       &kp TAB          &trans            &kp LC(BSPC)    &trans
+&trans  &kp N1     &kp N2     &kp N3    &kp N4    &kp N5        &kp N6     &kp N7    &kp N8     &kp N9     &kp N0    &trans
+&trans  &kp EXCL   &kp AT     &kp HASH  &kp DLLR  &kp PRCNT     &kp CARET  &kp AMPS  &kp STAR   &kp LPAR   &kp RPAR  &trans
+&trans  &kp GRAVE  &kp TILDE  &kp PIPE  &kp LBKT  &kp LBRC      &kp RBRC   &kp RBKT  &kp MINUS  &kp EQUAL  &kp BSLH  &trans
+                              &trans    &trans    &trans        &trans     &trans    &trans
             >;
         };
 
-        function_layer {
+        fn_layer {
+            display-name = "Fn";
             bindings = <
-&trans  &kp F1    &kp F2   &kp F3  &kp F4  &kp F5     &kp F6         &kp F7        &kp F8         &kp F9  &kp F10     &trans
-&trans  &kp F11   &kp F12  &trans  &trans  &trans     &bt BT_SEL 0   &bt BT_SEL 1  &bt BT_SEL 2   &trans  &bt BT_CLR  &trans
-&trans  &kp CAPS  &trans   &trans  &trans  &trans     &trans         &trans        &bt BT_DISC 2  &trans  &trans      &kp PRINTSCREEN
-                           &trans  &trans  &kp TAB    &kp BACKSPACE  &trans        &trans
+&bootloader  &kp F1      &kp F2       &kp F3      &kp F4         &kp F5          &kp F6        &kp F7        &kp F8        &kp F9        &kp F10       &bootloader
+&kp CAPS     &kp F11     &kp F12      &kp PSCRN   &trans         &trans          &bt BT_SEL 0  &bt BT_SEL 1  &bt BT_SEL 2  &bt BT_SEL 3  &bt BT_SEL 4  &trans
+&trans       &kp C_PREV  &kp C_PP     &kp C_NEXT  &kp C_VOL_DN   &kp C_VOL_UP    &kp C_MUTE    &out OUT_USB  &out OUT_BLE  &trans        &bt BT_CLR    &trans
+                                      &trans      &trans         &trans          &trans        &trans        &trans
             >;
         };
     };

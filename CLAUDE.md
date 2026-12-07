@@ -31,10 +31,12 @@ The keymap (`config/corne.keymap`) uses ZMK's Devicetree format with 4 layers:
 
 | Layer | Index | Activation |
 |-------|-------|------------|
-| `default_layer` | 0 | always active |
-| `lower_layer` | 1 | hold left thumb `mo 1` |
-| `raise_layer` | 2 | hold right thumb `mo 2` |
-| `adjust_layer` | 3 | `conditional_layers` tri-layer when layers 1+2 held simultaneously |
+| `base_layer` | 0 | always active |
+| `nav_layer` | 1 | hold left middle thumb `mo NAV` |
+| `sym_layer` | 2 | hold right middle thumb `mo SYM` |
+| `fn_layer` | 3 | `conditional_layers` tri-layer when NAV+SYM held |
+
+After editing the keymap, run `python3 cheatsheet.py --pdf` to regenerate `cheatsheet.html` / `cheatsheet.pdf` (needs Chrome).
 
 **Layout format:** Each `bindings` block lists 42 keys in reading order (left half top-to-bottom, right half top-to-bottom). The Corne has 6 columns × 3 rows + 3 thumb keys per side.
 
