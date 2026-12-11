@@ -22,6 +22,11 @@ LABELS = {
     "C_PREV": "⏮", "C_PP": "⏯", "C_NEXT": "⏭", "C_VOL_DN": "Vol−", "C_VOL_UP": "Vol+",
     "C_MUTE": "Mute",
 }
+# What each printable key types with Shift held (shown small in the corner of the key)
+SHIFTED = {";": ":", "'": '"', ",": "<", ".": ">", "/": "?", "\\": "|", "[": "{", "]": "}",
+           "-": "_", "=": "+", "`": "~",
+           "1": "!", "2": "@", "3": "#", "4": "$", "5": "%", "6": "^", "7": "&", "8": "*",
+           "9": "(", "0": ")"}
 LAYER_NAMES = {"NAV": "Nav", "SYM": "Sym"}
 MODS = {"LGUI", "LALT", "LSHFT", "LCTRL", "RSHFT"}
 
@@ -43,8 +48,6 @@ def label(binding):
         return "BT clr", "sys"
     if beh == "&out":
         return {"OUT_USB": "USB", "OUT_BLE": "BLE"}[arg], "sys"
-    if beh == "&td_space":
-        return "Space<small>2x=Enter</small>", ""
     if beh == "&sk":
         return f"{LABELS[arg]}<small>1-shot</small>", "mod"
     if beh == "&kp":
@@ -71,7 +74,7 @@ assert [n for n, _ in layers] == ["Base", "Nav", "Sym", "Fn"], layers
 THUMB_CLASS = {38: "space", 39: "bksp", 37: "layer", 40: "layer"}
 HELD = {"Nav": {37}, "Sym": {40}, "Fn": {37, 40}}  # thumb keys you're holding to reach the layer
 SUB = {
-    "Base": "Always on. J+K = Esc. Double-tap Space = Enter",
+    "Base": "Always on. Combo: J+K = Esc",
     "Nav": "Hold left middle thumb. Left home row = held mods",
     "Sym": "Hold right middle thumb. Shift still works (Shift + - = _)",
     "Fn": "Hold BOTH middle thumbs",
@@ -85,7 +88,9 @@ def board(name, keys):
             cls = THUMB_CLASS[i]
         if i in HELD.get(name, ()):
             text, cls = "held", "held"
-        return f'<div class="key {cls}">{text}</div>'
+        sh = SHIFTED.get(text)
+        corner = f'<i class="sh">{html.escape(sh)}</i>' if sh else ""
+        return f'<div class="key {cls}">{corner}{text}</div>'
 
     rows = []
     for r in range(3):
@@ -107,7 +112,7 @@ PLAN = """
 <ul>
 <li>Practice only the Base layer: 15&ndash;20 min a day on <b>keybr.com</b> or <b>monkeytype.com</b>. Accuracy before speed.</li>
 <li>Thumb discipline: <b>Space = left thumb stretched in</b>, <b>Backspace = right thumb stretched in</b>. Never reach for a pinky Backspace.</li>
-<li><b>Enter = double-tap Space.</b> The right outer thumb is Shift.</li>\n<li>Ctrl sits where Caps Lock was. Shift is one-shot: tap it, then the next letter is capital (or hold it as usual).</li>
+<li>Ctrl sits where Caps Lock was. Shift is one-shot: tap it, then the next letter is capital (or hold it as usual).</li>
 <li>Keep your old keyboard nearby for urgent work. Switch fully once you are around 60% of your old speed.</li>
 </ul>
 <h3>Week 2 &mdash; Nav layer</h3>
@@ -152,7 +157,7 @@ h1 { font-size: 17px; margin-bottom: 6px; }
 .key { width: 39px; height: 50px; border: 1px solid #333; border-radius: 5px; display: flex;
        flex-direction: column; align-items: center; justify-content: center; font-weight: 600;
        font-size: 13px; text-align: center; line-height: 1.05; }
-.key small { font-size: 7px; font-weight: normal; }
+.key { position: relative; }\n.sh { position: absolute; top: 3px; right: 5px; font: 600 10px system-ui; color: #777; }\n.key small { font-size: 7px; font-weight: normal; }
 .key big { font-size: 20px; }
 .trans { border-color: #ccc; }
 .mod { background: #e3ecf7; }
@@ -176,7 +181,7 @@ page = f"""<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
 <div class="grid">{"".join(board(n, k) for n, k in layers)}</div>
 <p class="legend"><b style="background:#b9e4c9">Space</b> <b style="background:#f6c1c1">Bksp</b>
 <b style="background:#ffe8b3">layer key</b> <b style="background:#e3ecf7">modifier</b>
-<b style="background:#eef6e6">^X = Ctrl+X</b> <b style="background:#e6e0f3">system</b> &nbsp; Blank = same as Base.</p>
+<b style="background:#eef6e6">^X = Ctrl+X</b> <b style="background:#e6e0f3">system</b> &nbsp; Small grey character = what you get with Shift held. Blank = same as Base.</p>
 <div class="page2">{PLAN}</div>
 </body></html>"""
 
