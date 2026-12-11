@@ -43,6 +43,8 @@ def label(binding):
         return "BT clr", "sys"
     if beh == "&out":
         return {"OUT_USB": "USB", "OUT_BLE": "BLE"}[arg], "sys"
+    if beh == "&td_space":
+        return "Space<small>2x=Enter</small>", ""
     if beh == "&sk":
         return f"{LABELS[arg]}<small>1-shot</small>", "mod"
     if beh == "&kp":
@@ -69,7 +71,7 @@ assert [n for n, _ in layers] == ["Base", "Nav", "Sym", "Fn"], layers
 THUMB_CLASS = {38: "space", 39: "bksp", 37: "layer", 40: "layer"}
 HELD = {"Nav": {37}, "Sym": {40}, "Fn": {37, 40}}  # thumb keys you're holding to reach the layer
 SUB = {
-    "Base": "Always on. Combo: J+K = Esc",
+    "Base": "Always on. J+K = Esc. Double-tap Space = Enter",
     "Nav": "Hold left middle thumb. Left home row = held mods",
     "Sym": "Hold right middle thumb. Shift still works (Shift + - = _)",
     "Fn": "Hold BOTH middle thumbs",
@@ -105,7 +107,7 @@ PLAN = """
 <ul>
 <li>Practice only the Base layer: 15&ndash;20 min a day on <b>keybr.com</b> or <b>monkeytype.com</b>. Accuracy before speed.</li>
 <li>Thumb discipline: <b>Space = left thumb stretched in</b>, <b>Backspace = right thumb stretched in</b>. Never reach for a pinky Backspace.</li>
-<li>Ctrl sits where Caps Lock was. Shift is one-shot: tap it, then the next letter is capital (or hold it as usual).</li>
+<li><b>Enter = double-tap Space.</b> The right outer thumb is Shift.</li>\n<li>Ctrl sits where Caps Lock was. Shift is one-shot: tap it, then the next letter is capital (or hold it as usual).</li>
 <li>Keep your old keyboard nearby for urgent work. Switch fully once you are around 60% of your old speed.</li>
 </ul>
 <h3>Week 2 &mdash; Nav layer</h3>
